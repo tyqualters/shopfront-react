@@ -9,10 +9,13 @@ import RegisterShop from "./routes/default/new-shop.default";
 import RegisterProduct from "./routes/default/new-product.default";
 import Login from "./routes/login";
 import ShopSelect from "./routes/default/select-shop.default";
-import ShopView from "./routes/blank";
+//import ShopView from "./routes/blank";
 
 import DashboardRedirect from "./routes/default/dashboard/redirect.dashboard";
 import DashboardOverview from "./routes/default/dashboard/overview.dashboard";
+
+import { tenantRoutes as TenantRoutes } from "./routes.tenant";
+import TenantRedirect from "./routes/tenant/redirect.tenant";
 
 export const defaultRoutes: RouteObject[] = [
   {
@@ -50,11 +53,6 @@ export const defaultRoutes: RouteObject[] = [
       },
 
       {
-        path: "shop",
-        Component: ShopView,
-      },
-
-      {
         Component: DashboardLayout,
         loader: shopLayoutLoader,
 
@@ -76,6 +74,15 @@ export const defaultRoutes: RouteObject[] = [
             Component: DashboardOverview,
           },
         ],
+      },
+      // Tenant Routes
+      {
+        path: "shop",
+        Component: TenantRedirect,
+      },
+      {
+        path: "shop/:shopId",
+        children: TenantRoutes,
       },
     ],
   },

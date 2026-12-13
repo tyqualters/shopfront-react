@@ -5,6 +5,7 @@ import {
   useParams,
   useNavigate,
   useLocation,
+  Link,
 } from "react-router";
 import { AuthWrapper } from "@/components/authwrapper";
 
@@ -189,8 +190,15 @@ function Dashboard() {
   };
 
   const handleDeleteProduct = (id: string) => {
-    setProducts((prev) => prev.filter((p) => p.id !== id));
-    // fetch(`/api/products/${id}?shopId=${encodeURIComponent(activeShopId)}`, { method: 'DELETE' })
+    setProducts((prev) => prev.filter((p) => p.productId !== id));
+    // I do really need to fix the endpoint names...
+    // Full RESTful API should be CRUD at the same endpoint.
+    // Refactoring is needed to achieve this.
+    //fetch(`/api/products/${id}?shopId=${encodeURIComponent(activeShopId)}`, { method: 'DELETE' })
+    fetch(
+      `/api/delete-product?shopid=${encodeURIComponent(activeShopId)}&productid=${encodeURIComponent(id)}`,
+      { method: "POST" },
+    );
   };
 
   const handleSaveSettings = () => {
@@ -406,17 +414,25 @@ function Dashboard() {
 
                   {/* Toggles */}
                   <div className="form-control">
+                    <Link
+                      to={`/shop/${encodeURIComponent(activeShopId)}`}
+                      className="link link-hover text-primary text-sm block"
+                    >
+                      View shop
+                    </Link>
                     <label className="label cursor-pointer justify-between py-3 border-b border-base-200">
                       <span className="label-text font-medium">
                         Public Storefront
                       </span>
                       <input
                         type="checkbox"
-                        className="toggle toggle-primary"
-                        checked={settings.public}
+                        className="toggle toggle-primary disabled cursor-not-allowed"
+                        checked={settings.public || true} /*TODO: Change this*/
                         onChange={(e) =>
                           setSettings({ ...settings, public: e.target.checked })
                         }
+                        disabled={true}
+                        title="Unavailable"
                       />
                     </label>
                   </div>
@@ -428,7 +444,7 @@ function Dashboard() {
                       </span>
                       <input
                         type="checkbox"
-                        className="toggle toggle-primary"
+                        className="toggle toggle-primary disabled cursor-not-allowed"
                         checked={settings.enablePurchases}
                         onChange={(e) =>
                           setSettings({
@@ -436,6 +452,8 @@ function Dashboard() {
                             enablePurchases: e.target.checked,
                           })
                         }
+                        disabled={true}
+                        title="Unavailable"
                       />
                     </label>
                   </div>
@@ -447,7 +465,7 @@ function Dashboard() {
                       </span>
                       <input
                         type="checkbox"
-                        className="toggle toggle-primary"
+                        className="toggle toggle-primary disabled cursor-not-allowed"
                         checked={settings.enableCname}
                         onChange={(e) =>
                           setSettings({
@@ -455,6 +473,8 @@ function Dashboard() {
                             enableCname: e.target.checked,
                           })
                         }
+                        disabled={true}
+                        title="Unavailable"
                       />
                     </label>
                   </div>
@@ -465,7 +485,7 @@ function Dashboard() {
                     <input
                       type="text"
                       placeholder="e.g., shop.yourdomain.com"
-                      className="input input-bordered w-full"
+                      className="input input-bordered w-full disabled cursor-not-allowed"
                       value={settings.cnameRecord}
                       onChange={(e) =>
                         setSettings({
@@ -473,6 +493,8 @@ function Dashboard() {
                           cnameRecord: e.target.value,
                         })
                       }
+                      disabled={true}
+                      title="Unavailable"
                     />
                   </div>
 
@@ -481,7 +503,9 @@ function Dashboard() {
                     <button
                       type="button"
                       onClick={handleSaveSettings}
-                      className="btn btn-primary px-6"
+                      className="btn btn-primary px-6 disabled cursor-not-allowed"
+                      disabled={true}
+                      title="Unavailable"
                     >
                       Save Settings
                     </button>
