@@ -67,6 +67,14 @@ export const defaultRoutes: RouteObject[] = [
             path: "dashboard/:shopId/overview",
             Component: DashboardOverview,
           },
+          {
+            path: "dashboard/:shopId/products",
+            Component: DashboardOverview,
+          },
+          {
+            path: "dashboard/:shopId/settings",
+            Component: DashboardOverview,
+          },
         ],
       },
     ],

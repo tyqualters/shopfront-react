@@ -1,8 +1,9 @@
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { useState, useEffect } from "react";
 
 const Register = () => {
   const [shopId, setShopId] = useState("");
+  const navigate = useNavigate();
 
   useEffect(() => {
     const searchParams = new URLSearchParams(window.location.search);
@@ -60,7 +61,14 @@ const Register = () => {
           </button>
         </form>
 
-        <div className="mt-6 text-center">
+        <div className="mt-6 text-center space-x-2">
+          <a
+            to="#"
+            onClick={() => navigate(-1)}
+            className="link link-hover text-primary text-sm"
+          >
+            Go Back
+          </a>
           <Link to="/" className="link link-hover text-primary text-sm">
             Go Home
           </Link>

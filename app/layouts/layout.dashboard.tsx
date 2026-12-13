@@ -1,34 +1,31 @@
 import { Outlet, useLoaderData, redirect } from "react-router";
 
-// 1. In Library mode, write standard async loader functions
+export interface UserSessionData {
+  email: string;
+  gravatar: string;
+  uid: number;
+}
+
 export async function shopLayoutLoader() {
   const res = await fetch("/api/whoami");
 
-  // Handle unauthorized/unauthenticated users directly in the loader
-  if (res.status === 401 || !res.ok) {
+  if (res.status === 401 || res.status === 403 || !res.ok) {
     throw redirect("/login");
   }
 
-  const userSessionData = await res.json();
+  const contentType = res.headers.get("content-type") || "";
+  if (!contentType.includes("application/json")) {
+    throw redirect("/login");
+  }
+
+  const userSessionData = (await res.json()) as UserSessionData;
   return { userSessionData };
 }
 
-// Define your Loader Data type directly
 export type ShopLayoutLoaderData = Awaited<ReturnType<typeof shopLayoutLoader>>;
 
 export default function ShopLayout() {
-  // 2. Access the data safely in the component
   const { userSessionData } = useLoaderData() as ShopLayoutLoaderData;
 
-  return (
-    <div className="flex min-h-screen">
-      {/* Permanent Sidebar */}
-      <aside className="w-64 bg-base-200">{/* Sidebar content */}</aside>
-
-      {/* Main Content: Pass session data down via context */}
-      <main className="flex-1 p-6">
-        <Outlet context={{ userSessionData }} />
-      </main>
-    </div>
-  );
+  return <Outlet context={{ userSessionData }} />;
 }
